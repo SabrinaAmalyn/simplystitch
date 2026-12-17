@@ -44,7 +44,7 @@ export async function getOfficial(id: string): Promise<OfficialPattern | null> {
 
 export async function createOfficial(input: { name: string; description: string; config: CharacterConfig; text: string; featured: boolean; userId: string }) {
   const { data, error } = await supabase.from("official_patterns").insert({
-    name: input.name, description: input.description, config: input.config as unknown as Json,
+    name: input.name, description: input.description, config: input.config as unknown as NonNullable<Json>,
     text: input.text, is_featured: input.featured, created_by: input.userId,
   }).select("id").single();
   if (error) throw error;

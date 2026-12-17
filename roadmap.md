@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Remove AI description and MCP integrations while preserving core maker workflows.
+- [x] Remove AI description and MCP integrations while preserving core maker workflows.
 
 - Make team accounts stats-only: admins/super admins see maker stats on /admin and are blocked from the customizer and pattern tools. (done)
 - Super admin can add a team member with an email and a temporary password. (done)

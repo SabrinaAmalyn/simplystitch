@@ -12,10 +12,10 @@ export function toRow(p: SavedPattern, userId: string) {
     id: p.id,
     user_id: userId,
     name: p.name,
-    config: p.config as unknown as Json,
+    config: p.config as unknown as NonNullable<Json>,
     initial_text: p.initialText,
     text: p.text,
-    history: (p.history ?? []) as unknown as Json,
+    history: (p.history ?? []) as unknown as NonNullable<Json>,
     saved_at: new Date(p.savedAt).toISOString(),
     updated_at: new Date().toISOString(),
   };
