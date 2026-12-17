@@ -21,4 +21,8 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each(["/mcp", "/.well-known/oauth-protected-resource", "/.lovable/oauth/consent"])("does not expose the removed agent endpoint %s", (path) => {
+    expect(router().matchRoutes(path).at(-1)?.routeId).toBe(rootRouteId);
+  });
 });

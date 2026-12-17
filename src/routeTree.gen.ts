@@ -13,18 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CustomizeRouteImport } from './routes/customize'
-import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MyPatternsRouteImport } from './routes/my-patterns'
 import { Route as MyYarnRouteImport } from './routes/my-yarn'
 import { Route as PatternRouteImport } from './routes/pattern'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as TeamLoginRouteImport } from './routes/team-login'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as MyPatternsIndexRouteImport } from './routes/my-patterns.index'
 import { Route as MyPatternsPatternIdRouteImport } from './routes/my-patterns.$patternId'
 import { Route as OfficialPatternIdRouteImport } from './routes/official.$patternId'
-import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminMakersRouteImport } from './routes/_authenticated/admin.makers'
 import { Route as AuthenticatedAdminPaymentsRouteImport } from './routes/_authenticated/admin.payments'
@@ -48,11 +45,6 @@ const AuthRoute = AuthRouteImport.update({
 const CustomizeRoute = CustomizeRouteImport.update({
   id: '/customize',
   path: '/customize',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyPatternsRoute = MyPatternsRouteImport.update({
@@ -80,12 +72,6 @@ const TeamLoginRoute = TeamLoginRouteImport.update({
   path: '/team-login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -104,11 +90,6 @@ const MyPatternsPatternIdRoute = MyPatternsPatternIdRouteImport.update({
 const OfficialPatternIdRoute = OfficialPatternIdRouteImport.update({
   id: '/official/$patternId',
   path: '/official/$patternId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -144,18 +125,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/customize': typeof CustomizeRoute
-  '/mcp': typeof McpRoute
   '/my-patterns': typeof MyPatternsRouteWithChildren
   '/my-yarn': typeof MyYarnRoute
   '/pattern': typeof PatternRoute
   '/profile': typeof ProfileRoute
   '/team-login': typeof TeamLoginRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/my-patterns/$patternId': typeof MyPatternsPatternIdRoute
   '/official/$patternId': typeof OfficialPatternIdRoute
   '/my-patterns/': typeof MyPatternsIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/makers': typeof AuthenticatedAdminMakersRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/showcase': typeof AuthenticatedAdminShowcaseRoute
@@ -166,16 +144,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/customize': typeof CustomizeRoute
-  '/mcp': typeof McpRoute
   '/my-yarn': typeof MyYarnRoute
   '/pattern': typeof PatternRoute
   '/profile': typeof ProfileRoute
   '/team-login': typeof TeamLoginRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/my-patterns/$patternId': typeof MyPatternsPatternIdRoute
   '/official/$patternId': typeof OfficialPatternIdRoute
   '/my-patterns': typeof MyPatternsIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/makers': typeof AuthenticatedAdminMakersRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/showcase': typeof AuthenticatedAdminShowcaseRoute
@@ -188,18 +163,15 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/customize': typeof CustomizeRoute
-  '/mcp': typeof McpRoute
   '/my-patterns': typeof MyPatternsRouteWithChildren
   '/my-yarn': typeof MyYarnRoute
   '/pattern': typeof PatternRoute
   '/profile': typeof ProfileRoute
   '/team-login': typeof TeamLoginRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/my-patterns/$patternId': typeof MyPatternsPatternIdRoute
   '/official/$patternId': typeof OfficialPatternIdRoute
   '/my-patterns/': typeof MyPatternsIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/admin/makers': typeof AuthenticatedAdminMakersRoute
   '/_authenticated/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/_authenticated/admin/showcase': typeof AuthenticatedAdminShowcaseRoute
@@ -212,18 +184,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/customize'
-    | '/mcp'
     | '/my-patterns'
     | '/my-yarn'
     | '/pattern'
     | '/profile'
     | '/team-login'
-    | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/my-patterns/$patternId'
     | '/official/$patternId'
     | '/my-patterns/'
-    | '/.lovable/oauth/consent'
     | '/admin/makers'
     | '/admin/payments'
     | '/admin/showcase'
@@ -234,16 +203,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/customize'
-    | '/mcp'
     | '/my-yarn'
     | '/pattern'
     | '/profile'
     | '/team-login'
-    | '/.well-known/oauth-protected-resource'
     | '/my-patterns/$patternId'
     | '/official/$patternId'
     | '/my-patterns'
-    | '/.lovable/oauth/consent'
     | '/admin/makers'
     | '/admin/payments'
     | '/admin/showcase'
@@ -255,18 +221,15 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/customize'
-    | '/mcp'
     | '/my-patterns'
     | '/my-yarn'
     | '/pattern'
     | '/profile'
     | '/team-login'
-    | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/my-patterns/$patternId'
     | '/official/$patternId'
     | '/my-patterns/'
-    | '/.lovable/oauth/consent'
     | '/_authenticated/admin/makers'
     | '/_authenticated/admin/payments'
     | '/_authenticated/admin/showcase'
@@ -279,15 +242,12 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CustomizeRoute: typeof CustomizeRoute
-  McpRoute: typeof McpRoute
   MyPatternsRoute: typeof MyPatternsRouteWithChildren
   MyYarnRoute: typeof MyYarnRoute
   PatternRoute: typeof PatternRoute
   ProfileRoute: typeof ProfileRoute
   TeamLoginRoute: typeof TeamLoginRoute
-  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   OfficialPatternIdRoute: typeof OfficialPatternIdRoute
-  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -318,13 +278,6 @@ declare module '@tanstack/react-router' {
       path: '/customize'
       fullPath: '/customize'
       preLoaderRoute: typeof CustomizeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-patterns': {
@@ -362,13 +315,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -395,13 +341,6 @@ declare module '@tanstack/react-router' {
       path: '/official/$patternId'
       fullPath: '/official/$patternId'
       preLoaderRoute: typeof OfficialPatternIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
@@ -491,16 +430,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CustomizeRoute: CustomizeRoute,
-  McpRoute: McpRoute,
   MyPatternsRoute: MyPatternsRouteWithChildren,
   MyYarnRoute: MyYarnRoute,
   PatternRoute: PatternRoute,
   ProfileRoute: ProfileRoute,
   TeamLoginRoute: TeamLoginRoute,
-  Char91DotwellKnownChar93OauthProtectedResourceRoute:
-    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   OfficialPatternIdRoute: OfficialPatternIdRoute,
-  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

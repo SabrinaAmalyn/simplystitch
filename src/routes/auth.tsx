@@ -4,15 +4,13 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { SocialButtons } from "@/components/SocialButtons";
-import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 type Mode = "login" | "signup";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>): { mode?: Mode; next?: string } => {
+  validateSearch: (s: Record<string, unknown>): { mode?: Mode } => {
     const mode: Mode | undefined = s["mode"] === "signup" ? "signup" : s["mode"] === "login" ? "login" : undefined;
-    const next = oauthReturnPath(s["next"]);
-    return { ...(mode ? { mode } : {}), ...(next !== "/" ? { next } : {}) };
+    return { ...(mode ? { mode } : {}) };
   },
   head: () => ({
     meta: [
@@ -20,6 +18,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Create your SimplyStitch maker account to save and track crochet patterns." },
       { property: "og:title", content: "Log in or sign up — SimplyStitch" },
       { property: "og:description", content: "Create your SimplyStitch maker account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
@@ -28,10 +28,8 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
-  const next = search.next;
-  const [mode, setMode] = useState<Mode>(search.mode ?? (next ? "login" : "signup"));
-  // After sign-in, return to a pending connection approval when there is one.
-  const goHome = () => { if (next) window.location.assign(next); else navigate({ to: "/my-patterns", replace: true }); };
+  const [mode, setMode] = useState<Mode>(search.mode ?? "signup");
+  const goHome = () => navigate({ to: "/my-patterns", replace: true });
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,7 +44,7 @@ function AuthPage() {
     if (mode === "signup") {
       const { data, error } = await supabase.auth.signUp({
         email, password,
-        options: { emailRedirectTo: next ? new URL(next, window.location.origin).href : window.location.origin + "/my-patterns", data: { display_name: name } },
+        options: { emailRedirectTo: window.location.origin + "/my-patterns", data: { display_name: name } },
       });
       setBusy(false);
       if (error) { toast.error(error.message); return; }
@@ -73,10 +71,10 @@ function AuthPage() {
     });
     return () => { active = false; sub.subscription.unsubscribe(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate, next]);
+  }, [navigate]);
 
   async function social(provider: "google" | "lovable") {
-    const r = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" + (next ? "?next=" + encodeURIComponent(next) : "") });
+    const r = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
     if (r.error) { toast.error(r.error.message ?? "Sign in failed"); return; }
     if (r.redirected) return;
     goHome();
