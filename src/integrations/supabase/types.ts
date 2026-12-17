@@ -23,6 +23,7 @@ export type Database = {
           written_terms: string
           yarn_weight: string
         }
+        ComputedFields: never
         Insert: {
           favourite_yarns?: string[]
           hook_size?: string
@@ -51,6 +52,7 @@ export type Database = {
           user_id: string
           yarn_weight: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string
           color_id: string
@@ -74,7 +76,7 @@ export type Database = {
       official_patterns: {
         Row: {
           click_count: number
-          config: Json
+          config: NonNullable<Json>
           created_at: string
           created_by: string
           customize_count: number
@@ -87,9 +89,10 @@ export type Database = {
           updated_at: string
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           click_count?: number
-          config: Json
+          config: NonNullable<Json>
           created_at?: string
           created_by: string
           customize_count?: number
@@ -104,7 +107,7 @@ export type Database = {
         }
         Update: {
           click_count?: number
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           created_by?: string
           customize_count?: number
@@ -121,9 +124,9 @@ export type Database = {
       }
       patterns: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           created_at: string
-          history: Json
+          history: NonNullable<Json>
           id: string
           initial_text: string
           name: string
@@ -132,10 +135,11 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          config: Json
+          config: NonNullable<Json>
           created_at?: string
-          history?: Json
+          history?: NonNullable<Json>
           id: string
           initial_text?: string
           name: string
@@ -145,9 +149,9 @@ export type Database = {
           user_id: string
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           initial_text?: string
           name?: string
@@ -166,6 +170,7 @@ export type Database = {
           id: string
           must_change_password: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -189,6 +194,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
